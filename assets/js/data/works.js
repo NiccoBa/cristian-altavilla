@@ -1,0 +1,7 @@
+const trabajos = [
+  { titulo: ['Federalism and Covid-19 in Argentina: Centralisation and Hyper-Presidentialism', 'Federalism and Covid-19 in Argentina: Centralisation and Hyper-Presidentialism'], url: 'https://doi.org/10.4324/9781003166771-18' },
+  { titulo: ['Federalismo y sistema de partidos en Argentina. Determinantes institucionales en la distribución del poder político', 'Federalism and the Party System in Argentina. Institutional Determinants in the Distribution of Political Power'], url: 'https://www.academia.edu/30354526/Federalismo_y_Sistema_de_Partidos_2011_' },
+  { titulo: ['La coparticipación del impuesto al cheque. Un análisis de las relaciones intergubernamentales a través de un estudio de caso', 'Revenue Sharing for the Tax on Bank Transactions. A Case Study of Intergovernmental Relations'], url: null },
+  { titulo: ['Procesos de negociación en las relaciones intergubernamentales: el Pacto Fiscal Federal I', 'Negotiation in Intergovernmental Relations: Federal Fiscal Pact I'], url: 'https://repositorioslatinoamericanos.uchile.cl/handle/2250/5925896' },
+  { titulo: ['El neo institucionalismo: su aporte a las ciencias sociales y al estudio interdisciplinario del derecho público', 'New Institutionalism: Its Contribution to the Social Sciences and the Interdisciplinary Study of Public Law'], url: 'https://revistas.unc.edu.ar/index.php/refade/article/view/23721' },
+];

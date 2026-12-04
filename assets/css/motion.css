@@ -1,0 +1,282 @@
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes pagina-entra {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pagina-sale {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-5px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main { view-transition-name: contenido; }
+  #site-nav { view-transition-name: cabecera; }
+
+  ::view-transition-group(cabecera) { z-index: 1; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+  ::view-transition-old(contenido) { animation: pagina-sale 180ms ease-in both; }
+  ::view-transition-new(contenido) { animation: pagina-entra 300ms ease-out both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+.hero-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: .11em .09em .14em;
+  margin: -.11em -.09em -.14em;
+  vertical-align: bottom;
+}
+
+.hero-word { display: block; }
+.hero-shine { display: none; }
+
+#cifras li {
+  padding: 0 1rem;
+  text-align: center;
+}
+
+#cifras li:nth-child(even) { border-left: 1px solid var(--line); }
+#cifras li:last-child { grid-column: 1 / -1; }
+
+@media (min-width: 768px) {
+  #cifras li + li { border-left: 1px solid var(--line); }
+  #cifras li:last-child { grid-column: auto; }
+}
+
+.cifra {
+  display: block;
+  color: var(--navy);
+  font: 400 clamp(1.6rem, 4vw, 2.35rem)/1.15 'Libre Baskerville', Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.cifra-etiqueta {
+  display: block;
+  margin-top: .45rem;
+  color: #475569;
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  max-width: 11rem;
+  margin-inline: auto;
+}
+
+.card.hito-consultoria {
+  transition: none;
+}
+
+.hito-punto {
+  position: absolute;
+  top: 2rem;
+  left: -26px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--celeste-deep);
+  border-radius: 50%;
+  background: white;
+}
+
+.border-l-4 > .hito-punto {
+  margin-left: -3px;
+  border-color: var(--bronze);
+}
+
+@media (min-width: 640px) {
+  .hito-punto { left: -38px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .publicaciones-panel:not([hidden]) {
+    animation: pagina-entra 240ms ease-out both;
+  }
+
+  .hero-word { animation: nombre-entra 730ms cubic-bezier(.22, 1, .36, 1) both; }
+  .hero-mask + .hero-mask .hero-word { animation-delay: 135ms; }
+
+  /* La máscara se desplaza mientras la capa de texto se mantiene alineada. */
+  .hero-shine {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    mask-image: linear-gradient(105deg, transparent 0%, black 13%, transparent 28%);
+    animation: brillo-nombre 920ms 740ms ease-in-out both;
+  }
+
+  .hero-shine::after {
+    content: attr(data-text);
+    display: block;
+    color: #82b4da;
+    animation: brillo-nombre-texto 920ms 740ms ease-in-out both;
+  }
+
+  .hero-credentials {
+    animation: credenciales-entran 900ms 100ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .emblem-float {
+    animation: credenciales-flotan 7s 1s ease-in-out infinite;
+  }
+
+  .reforma-badge {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reforma-badge::after,
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(108deg, transparent 25%, rgb(255 255 255 / 38%) 50%, transparent 75%);
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+
+  .hito-visible .reforma-badge::after {
+    animation: barrido-brillo 850ms 240ms ease-out both;
+  }
+
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary:active:not([disabled]) {
+    transform: scale(.97);
+    transition-duration: 110ms;
+  }
+
+  #dialogo-libro {
+    opacity: 0;
+    transform: translateY(8px) scale(.96);
+    transition: opacity 200ms ease, transform 240ms cubic-bezier(.22, 1, .36, 1);
+    transition:
+      opacity 200ms ease,
+      transform 240ms cubic-bezier(.22, 1, .36, 1),
+      display 240ms allow-discrete,
+      overlay 240ms allow-discrete;
+  }
+
+  #dialogo-libro[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  #dialogo-libro::backdrop {
+    opacity: 0;
+    transition: opacity 200ms ease, display 240ms allow-discrete;
+  }
+
+  #dialogo-libro[open]::backdrop { opacity: 1; }
+
+  @starting-style {
+    #dialogo-libro[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(.96);
+    }
+    #dialogo-libro[open]::backdrop { opacity: 0; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .prensa-tarjeta img {
+    transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .prensa-tarjeta:hover img { transform: scale(1.045); }
+
+  .emblem-panel {
+    transform: perspective(950px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .servicio::after {
+    content: '';
+    position: absolute;
+    top: -10rem;
+    left: -10rem;
+    width: 20rem;
+    height: 20rem;
+    background: radial-gradient(circle, rgb(111 168 214 / 24%), transparent 65%);
+    transform: translate(var(--x, 0px), var(--y, 0px));
+    opacity: 0;
+    transition: opacity 240ms ease;
+    pointer-events: none;
+  }
+
+  .servicio:hover::after { opacity: 1; }
+  .libro-escena { perspective: 650px; }
+
+  .libro-escena::before {
+    content: '';
+    position: absolute;
+    inset: 22% 14% 8%;
+    border-radius: 45%;
+    background: radial-gradient(ellipse, rgb(15 37 55 / 32%), transparent 70%);
+    opacity: 0;
+    transition: opacity 350ms ease, transform 420ms ease;
+  }
+
+  .libro-tapa {
+    transform-origin: 20% center;
+    transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  [data-libro]:hover .libro-tapa,
+  [data-libro]:focus-visible .libro-tapa {
+    transform: rotateY(-12deg) translateZ(8px) scale(1.025);
+  }
+
+  [data-libro]:hover .libro-escena::before,
+  [data-libro]:focus-visible .libro-escena::before {
+    opacity: 1;
+    transform: translate(8px, 7px) scale(1.1);
+  }
+
+  .btn-primary:hover::after,
+  .btn-primary:focus-visible::after {
+    animation: barrido-brillo 680ms ease-out both;
+  }
+}
+
+@keyframes nombre-entra {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes brillo-nombre {
+  from { opacity: 0; transform: translateX(-28%); }
+  15%, 85% { opacity: .75; }
+  to { opacity: 0; transform: translateX(100%); }
+}
+
+@keyframes brillo-nombre-texto {
+  from { transform: translateX(28%); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes credenciales-entran {
+  from { opacity: 0; transform: perspective(950px) translateY(20px) rotateX(5deg) rotateY(-4deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes credenciales-flotan {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes barrido-brillo {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(110%); }
+}

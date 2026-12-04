@@ -1,0 +1,234 @@
+/* ---------- Mapa de presencia internacional ---------- */
+.mapa-banda {
+  background:
+    radial-gradient(70% 60% at 85% 0%, rgba(111, 168, 214, 0.28) 0%, transparent 60%),
+    radial-gradient(60% 55% at 0% 100%, rgba(59, 122, 176, 0.30) 0%, transparent 60%),
+    linear-gradient(160deg, #16324A 0%, #0F2537 55%, #0B1C2A 100%);
+  box-shadow: 0 40px 90px -40px rgba(15, 37, 55, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+#mapa .punto {
+  fill: #BFDCF0;
+  opacity: 0;
+  transition: opacity 0.6s ease, fill 0.4s ease, r 0.3s ease;
+  transition-delay: var(--d, 0s);
+}
+
+#mapa.visible .punto {
+  opacity: 0.16;
+}
+
+#mapa.visible .punto.expuso {
+  fill: #6FA8D6;
+  opacity: 0.75;
+}
+
+#mapa.visible .punto.estancia {
+  fill: #BFDCF0;
+  opacity: 0.95;
+}
+
+#mapa.visible .punto.base {
+  fill: #E9DCC6;
+  opacity: 0.9;
+}
+
+#mapa.pais-activo .punto {
+  transition-delay: 0s;
+}
+
+#mapa.pais-activo .punto.expuso:not(.resaltado),
+#mapa.pais-activo .punto.estancia:not(.resaltado),
+#mapa.pais-activo .punto.base:not(.resaltado) {
+  opacity: 0.25;
+}
+
+#mapa .punto.resaltado {
+  opacity: 1 !important;
+  fill: #FFFFFF;
+}
+
+#mapa .arco {
+  fill: none;
+  stroke: url(#arco-degradado);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+#mapa .arco.activo {
+  stroke: #E9DCC6;
+  stroke-width: 2.2;
+  opacity: 1;
+}
+
+#mapa .marcador {
+  cursor: pointer;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#mapa .marcador .halo {
+  fill: rgba(180, 138, 78, 0.25);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: latido 2.6s ease-out infinite;
+}
+
+#mapa .marcador .nucleo {
+  fill: #B48A4E;
+  stroke: #FFFFFF;
+  stroke-width: 2;
+  transition: r 0.3s ease, fill 0.3s ease;
+}
+
+#mapa .marcador.activo .nucleo {
+  fill: #FFFFFF;
+  stroke: #B48A4E;
+  r: 8;
+}
+
+#mapa .marcador text {
+  fill: #EAF4FB;
+  font-size: 13px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: rgba(11, 28, 42, 0.85);
+  stroke-width: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+#mapa .marcador.activo text,
+#mapa .marcador:hover text {
+  opacity: 1;
+}
+
+@keyframes latido {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.lugar-chip {
+  border: 1px solid rgba(191, 220, 240, 0.22);
+  color: rgba(234, 244, 251, 0.85);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.lugar-chip:hover {
+  border-color: rgba(191, 220, 240, 0.55);
+}
+
+.lugar-chip[aria-pressed="true"] {
+  background: #EAF4FB;
+  border-color: #EAF4FB;
+  color: #0F2537;
+}
+
+.panel-lugar {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(191, 220, 240, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#lugar-detalle {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(191, 220, 240, 0.25) transparent;
+}
+
+#lugar-detalle::-webkit-scrollbar { width: 6px; }
+#lugar-detalle::-webkit-scrollbar-track { background: transparent; }
+#lugar-detalle::-webkit-scrollbar-thumb { background: rgba(191, 220, 240, 0.25); border-radius: 3px; }
+
+/* Fade inferior solo cuando queda contenido por ver (clase puesta desde map.js). */
+#lugar-detalle.hay-mas {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+}
+
+.barra-recorrido {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.barra-recorrido.corriendo {
+  animation: llenar var(--t, 6s) linear forwards;
+}
+
+@keyframes llenar {
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fondo .luz,
+  .roseta,
+  #mapa .marcador .halo,
+  .barra-recorrido.corriendo {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .fondo,
+  .roseta,
+  #internacional {
+    display: none !important;
+  }
+  .seccion-velo {
+    background: #FFFFFF !important;
+  }
+}
+
+/* ---------- Siglas de las instituciones (o logo) ---------- */
+.sigla {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid #D6E8F5;
+  background: linear-gradient(145deg, #EAF4FB 0%, #FFFFFF 100%);
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+.sigla img {
+  max-width: 82%;
+  max-height: 82%;
+  object-fit: contain;
+}
+
+.card:hover .sigla:not(.con-logo) {
+  background: linear-gradient(145deg, #16324A 0%, #0F2537 100%);
+  border-color: #0F2537;
+  color: var(--celeste-soft);
+}
+
+.sigla.con-logo {
+  background: #FFFFFF;
+}
+
+/* ---------- Sello ---------- */
+.sello .sello-leyenda {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sello:hover .sello-leyenda,
+  a:hover .nav-seal .sello-leyenda {
+    transform: rotate(40deg);
+  }
+}
+
+/* ---------- Barra de progreso de lectura ---------- */
+#progreso {
+  transform-origin: left;
+  transform: scaleX(0);
+}

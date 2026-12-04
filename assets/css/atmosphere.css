@@ -1,0 +1,274 @@
+/* ---------- Impresión / PDF ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    font-size: 10pt;
+  }
+
+  .no-print,
+  #toast,
+  .hero-atmosphere,
+  .hero-grid {
+    display: none !important;
+  }
+
+  .reveal,
+  .hero-anim {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  section {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+    background: #FFFFFF !important;
+  }
+
+  .card,
+  .footer-card {
+    box-shadow: none !important;
+    transform: none !important;
+    break-inside: avoid;
+  }
+
+  .card-accent::before {
+    display: none !important;
+  }
+
+  .accordion-panel {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+  }
+
+  .accordion-toggle-icon {
+    display: none !important;
+  }
+
+  .footer-atmosphere {
+    background: #FFFFFF !important;
+    border-top: 1px solid #CBD5E1;
+  }
+
+  .footer-atmosphere * {
+    color: #0F2537 !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}
+
+/* ---------- Fondo general: luces suaves en movimiento + trama ---------- */
+html {
+  background: #F4F7FA;
+}
+
+body {
+  background: transparent !important;
+}
+
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fondo .luz {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 9999px;
+  will-change: transform;
+  animation: deriva 36s ease-in-out infinite alternate;
+}
+
+.fondo .luz-1 {
+  top: -30vmax;
+  left: -20vmax;
+  background: radial-gradient(circle, rgba(111, 168, 214, 0.30) 0%, transparent 62%);
+}
+
+.fondo .luz-2 {
+  top: 20vh;
+  right: -30vmax;
+  background: radial-gradient(circle, rgba(191, 220, 240, 0.55) 0%, transparent 60%);
+  animation-duration: 44s;
+  animation-direction: alternate-reverse;
+}
+
+.fondo .luz-3 {
+  bottom: -40vmax;
+  left: 15vw;
+  background: radial-gradient(circle, rgba(180, 138, 78, 0.12) 0%, transparent 60%);
+  animation-duration: 52s;
+}
+
+.fondo .trama {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(15, 37, 55, 0.07) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.35) 55%, #000 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.35) 55%, #000 100%);
+}
+
+@keyframes deriva {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); }
+  100% { transform: translate3d(-4vmax, 8vmax, 0) scale(0.96); }
+}
+
+.emblem-float {
+  width: min(100%, 340px);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .emblem-float { width: min(100%, 420px); }
+}
+
+.emblem-panel {
+  aspect-ratio: 7 / 8;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.emblem-panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 53% 12%;
+  backface-visibility: hidden;
+}
+
+.emblem-panel::after {
+  content: '';
+  position: absolute;
+  inset: 28% 0 0;
+  background: linear-gradient(to bottom, rgba(15, 37, 55, 0) 0%, rgba(15, 37, 55, 0.55) 35%, rgba(15, 37, 55, 0.92) 62%, var(--navy) 78%);
+  pointer-events: none;
+}
+
+.emblem-seal,
+.nav-seal {
+  padding: 3px;
+  border-radius: 50%;
+  background: rgba(15, 37, 55, 0.8);
+}
+
+.nav-seal .sello {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.emblem-seal {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  backface-visibility: hidden;
+}
+
+.emblem-seal .sello { display: block; }
+
+.emblem-seal .sello-leyenda {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+  animation: girar 95s linear infinite;
+}
+
+.emblem-creds {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 0 1.1rem 1rem;
+  color: #fff;
+}
+
+.emblem-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-top: 1px solid rgba(191, 220, 240, 0.14);
+  padding-block: 0.4rem;
+  font-size: clamp(0.58rem, 2.7vw, 0.75rem);
+  white-space: nowrap;
+}
+
+.emblem-row dt { color: var(--celeste-soft); }
+.emblem-row dd { font-weight: 600; text-align: right; }
+
+.bio-completa summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--celeste-deep);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.bio-completa summary::-webkit-details-marker { display: none; }
+
+.bio-completa summary::after {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 180ms ease;
+}
+
+.bio-completa[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+/* Secciones translúcidas para que se vea el fondo */
+.seccion-velo {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Rosetón de guilloché (portada) ---------- */
+.roseta {
+  animation: girar 180s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Filtros de la trayectoria ---------- */
+.filtro {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.85);
+  color: #475569;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.filtro:hover {
+  border-color: var(--celeste);
+  color: var(--celeste-deep);
+}
+
+.filtro[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.filtro[aria-pressed="true"] .filtro-n {
+  color: var(--celeste-soft);
+}

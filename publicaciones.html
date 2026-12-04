@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-title-en="Cristian Altavilla — Books, publications and press">Cristian Altavilla — Libros, publicaciones y prensa</title>
+  <meta name="description" content="Libros, obras académicas seleccionadas y notas de prensa de Cristian Altavilla sobre derecho constitucional, federalismo y autonomía municipal.">
+  <meta name="theme-color" content="#0F2537">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cristian Altavilla — Libros, publicaciones y prensa">
+  <meta property="og:description" content="Libros, obras académicas seleccionadas y notas de prensa de Cristian Altavilla sobre derecho constitucional, federalismo y autonomía municipal.">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","about":{"@id":"index.html#cristian-altavilla"},"description":"Libros, obras académicas seleccionadas y notas de prensa de Cristian Altavilla sobre derecho constitucional, federalismo y autonomía municipal.","name":"Cristian Altavilla — Libros, publicaciones y prensa","inLanguage":["es-AR","en"]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/books.css">
+  <script src="assets/js/language.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+  <script defer src="assets/js/markup.js"></script>
+  <script defer src="assets/js/data/contact.js"></script>
+  <script defer src="assets/js/layout.js"></script>
+  <script defer src="assets/js/nav.js"></script>
+  <script defer src="assets/js/toast.js"></script>
+  <script defer src="assets/js/contact.js"></script>
+  <script defer src="assets/js/data/books.js"></script>
+  <script defer src="assets/js/books.js"></script>
+  <script defer src="assets/js/data/works.js"></script>
+  <script defer src="assets/js/works.js"></script>
+  <script defer src="assets/js/data/press.js"></script>
+  <script defer src="assets/js/press.js"></script>
+  <script defer src="assets/js/tabs.js"></script>
+  <script defer src="assets/js/animations.js"></script>
+</head>
+<body class="font-sans antialiased" data-page="publicaciones">
+  <main id="contenido" tabindex="-1">
+
+    <div class="relative overflow-hidden pb-6 pt-32 sm:pb-8 sm:pt-40">
+      <div class="hero-atmosphere pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <h1 class="hero-anim font-serif text-4xl leading-tight text-navy sm:text-6xl" data-en="Publications">Publicaciones</h1>
+        <div class="idioma-switch publicaciones-switch hero-anim mt-8" role="tablist" aria-label="Tipo de publicación" data-en-label="Publication type">
+          <button type="button" role="tab" id="tab-libros" aria-selected="true" aria-controls="libros" data-en="Books">Libros</button>
+          <button type="button" role="tab" id="tab-notas" aria-selected="false" aria-controls="notas" tabindex="-1" data-en="Press">Notas</button>
+        </div>
+      </div>
+    </div>
+    <div id="libros" class="publicaciones-panel" role="tabpanel" aria-labelledby="tab-libros" tabindex="0">
+      <div id="libros-lista" class="mx-auto max-w-6xl space-y-12 px-5 pb-16 sm:px-8 sm:pb-20">
+        <section aria-labelledby="libros-autor-titulo">
+          <h2 id="libros-autor-titulo" class="font-serif text-2xl text-navy" data-en="Books">Libros</h2>
+          <ul id="libros-autor" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4"></ul>
+        </section>
+        <section aria-labelledby="libros-colectivos-titulo">
+          <h2 id="libros-colectivos-titulo" class="font-serif text-2xl text-navy" data-en="Collective works (editing and coordination)">Obras colectivas (dirección y coordinación)</h2>
+          <ul id="libros-colectivos" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4"></ul>
+        </section>
+      </div>
+      <section id="publicaciones" class="seccion-velo relative py-24 sm:py-28">
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-celeste-soft to-transparent" aria-hidden="true"></div>
+        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+          <div class="reveal mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-7">
+              <h2 class="mt-4 font-serif text-3xl leading-tight text-navy sm:text-[2.6rem]"><span data-en="Academic">Producción</span> <span class="italic text-celeste-deep" data-en="output">académica</span></h2>
+            </div>
+            <p class="text-[15px] leading-relaxed text-ink-soft lg:col-span-5" data-en="He has published books and more than thirty papers in indexed national and international journals (Italy, Spain, Chile, Mexico and the Czech Republic).">Publicó libros y más de treinta trabajos en revistas científicas indexadas, nacionales e internacionales (Italia, España, Chile, México y República Checa).</p>
+          </div>
+          <article class="card reveal p-7 sm:p-8">
+            <div class="mb-2 flex items-center gap-3">
+              <i data-lucide="book-marked" class="h-5 w-5 text-celeste-deep" stroke-width="1.5"></i>
+              <h3 class="font-serif text-lg text-navy" data-en="Selected works">Trabajos seleccionados</h3>
+            </div>
+            <ul id="trabajos-lista" class="divide-y divide-line"></ul>
+          </article>
+        </div>
+      </section>
+
+
+    </div>
+    <div id="notas" class="publicaciones-panel" role="tabpanel" aria-labelledby="tab-notas" tabindex="0" hidden>
+      <section id="prensa" class="relative pb-16 pt-4 sm:pb-20">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+          <h2 class="reveal font-serif text-3xl text-navy" data-en="Recent press articles">Notas de prensa recientes</h2>
+          <ul id="prensa-lista" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
+        </div>
+      </section>
+    </div>
+    <dialog id="dialogo-libro" aria-labelledby="libro-titulo" class="m-auto max-h-[90vh] w-[min(38rem,92vw)] overflow-auto rounded-3xl border border-line bg-white p-5 text-navy shadow-2xl sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="libro-titulo" class="font-serif text-xl leading-snug"></h2>
+        <form method="dialog">
+          <button type="submit" class="btn-ghost rounded-full px-4 py-2 text-sm font-semibold" data-en="Close" autofocus>Cerrar</button>
+        </form>
+      </div>
+      <div id="libro-detalle"></div>
+    </dialog>
+  </main>
+</body>
+</html>

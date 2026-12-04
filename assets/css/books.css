@@ -1,0 +1,77 @@
+#dialogo-libro::backdrop {
+  background: rgba(15, 37, 55, 0.65);
+}
+
+.libro-escena {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.libro-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.libro-tipografia {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  overflow: hidden;
+  border: 1px solid var(--bronze);
+  background: var(--navy);
+  padding: clamp(0.45rem, 2vw, 1rem);
+  color: var(--bronze-soft);
+  font-size: clamp(0.56rem, 1.6vw, 0.75rem);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.libro-tipografia-titulo {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  color: white;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(0.68rem, 1.5vw, 1rem);
+  overflow-wrap: anywhere;
+}
+
+.libro-rol {
+  border-radius: 9999px;
+  background: var(--celeste-mist);
+  padding: 0.15rem 0.55rem;
+  color: var(--navy);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.libro-vista {
+  display: grid;
+  width: min(100%, 18rem);
+  margin-inline: auto;
+  place-items: center;
+}
+
+.libro-vista .libro-imagen { max-height: 62vh; }
+.libro-vista .libro-tipografia { aspect-ratio: 4/5; }
+.contratapa-girada { aspect-ratio: 1; }
+
+.contratapa-girada img {
+  transform: rotate(90deg);
+}
+
+.libro-rol.libro-gratis {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.libro-insignia {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+}

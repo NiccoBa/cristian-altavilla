@@ -1,0 +1,334 @@
+@import 'atmosphere.css';
+@import 'trajectory.css';
+@import 'contact.css';
+@import 'motion.css';
+@import 'areas.css';
+
+:root {
+  --navy: #0F2537;
+  --navy-800: #16324A;
+  --celeste: #6FA8D6;
+  --celeste-deep: #3B7AB0;
+  --celeste-soft: #BFDCF0;
+  --celeste-mist: #EAF4FB;
+  --bronze: #B48A4E;
+  --bronze-light: #CDA66B;
+  --alabaster: #F6F7F9;
+  --line: #E2E8F0;
+  --nav-height: 72px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #FFFFFF;
+  color: #1E293B;
+}
+
+section[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+::selection {
+  background: var(--celeste-soft);
+  color: var(--navy);
+}
+
+/* ---------- Navegación glassmorphism claro ---------- */
+.nav-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(170%) blur(16px);
+  -webkit-backdrop-filter: saturate(170%) blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+}
+
+.nav-glass.is-scrolled {
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom-color: rgba(226, 232, 240, 0.9);
+  box-shadow: 0 8px 30px -18px rgba(15, 37, 55, 0.25);
+}
+
+.nav-link {
+  position: relative;
+  color: #475569;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after,
+.nav-consultoria::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--bronze);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--navy);
+}
+
+.nav-consultoria { position: relative; }
+
+.nav-consultoria::before {
+  inset-inline: .85rem;
+  bottom: .35rem;
+  background: var(--celeste-soft);
+}
+
+.nav-consultoria[aria-current="page"]::before,
+.nav-link.is-active::after,
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Fondos del Hero ---------- */
+.hero-atmosphere {
+  background:
+    radial-gradient(55% 60% at 88% 8%, rgba(111, 168, 214, 0.22) 0%, transparent 70%),
+    radial-gradient(40% 45% at 4% 0%, rgba(191, 220, 240, 0.45) 0%, transparent 70%),
+    radial-gradient(30% 35% at 60% 100%, rgba(180, 138, 78, 0.07) 0%, transparent 70%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 37, 55, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 37, 55, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+}
+
+.text-gradient-celeste {
+  background: linear-gradient(100deg, #0F2537 0%, #3B7AB0 55%, #6FA8D6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--bronze), rgba(180, 138, 78, 0.2));
+}
+
+/* ---------- Retrato del Hero ---------- */
+.emblem-panel {
+  box-shadow: 0 40px 80px -30px rgba(15, 37, 55, 0.55);
+}
+
+/* ---------- Tarjetas ---------- */
+.card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgba(15, 37, 55, 0.04),
+    0 14px 34px -16px rgba(15, 37, 55, 0.10);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    box-shadow 0.5s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  border-color: var(--celeste-soft);
+  box-shadow:
+    0 2px 4px rgba(15, 37, 55, 0.04),
+    0 28px 50px -22px rgba(59, 122, 176, 0.32);
+}
+
+.card-accent {
+  overflow: hidden;
+}
+
+.card-accent::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--celeste) 0%, var(--celeste-deep) 50%, var(--bronze) 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-accent:hover::before {
+  transform: scaleX(1);
+}
+
+.icon-tile {
+  background: linear-gradient(145deg, #EAF4FB 0%, #FFFFFF 100%);
+  border: 1px solid #D6E8F5;
+  color: var(--celeste-deep);
+  transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .icon-tile {
+  background: linear-gradient(145deg, #16324A 0%, #0F2537 100%);
+  border-color: #0F2537;
+  color: var(--celeste-soft);
+  transform: rotate(-4deg) scale(1.04);
+}
+
+/* ---------- Botones ---------- */
+.btn-primary {
+  background: linear-gradient(180deg, var(--navy-800) 0%, var(--navy) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -10px rgba(15, 37, 55, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.26s cubic-bezier(.2, .9, .35, 1.35), box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -12px rgba(59, 122, 176, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
+  color: var(--navy);
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--celeste);
+  background: var(--celeste-mist);
+  color: var(--celeste-deep);
+  transform: translateY(-2px);
+}
+
+/* ---------- Línea de tiempo ---------- */
+.timeline-dot {
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.timeline-item.is-active .timeline-dot {
+  background: var(--celeste);
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(111, 168, 214, 0.25), 0 0 0 1px var(--celeste-deep);
+}
+
+/* ---------- Acordeón ---------- */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.accordion-item[data-open="true"] .accordion-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.accordion-chevron {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-item[data-open="true"] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Footer ---------- */
+.footer-atmosphere {
+  background:
+    radial-gradient(50% 70% at 85% 0%, rgba(111, 168, 214, 0.28) 0%, transparent 65%),
+    radial-gradient(40% 60% at 0% 100%, rgba(59, 122, 176, 0.25) 0%, transparent 65%),
+    #0F2537;
+}
+
+.footer-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(191, 220, 240, 0.14);
+  transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-card:hover {
+  background: rgba(111, 168, 214, 0.1);
+  border-color: rgba(191, 220, 240, 0.35);
+  transform: translateY(-4px);
+}
+
+/* ---------- Toast ---------- */
+#toast {
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#toast[data-visible="false"] {
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+}
+
+#toast[data-visible="true"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+#contacto,
+#experiencia li[id],
+#trayectoria [id^="puesto-"],
+#distinciones [id^="dist-"] {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+:focus-visible {
+  outline: 2px solid var(--celeste-deep);
+  outline-offset: 3px;
+}
+
+.reveal:focus-within,
+.hero-anim:focus-within {
+  opacity: 1 !important;
+}
+
+.nav-consultoria[aria-current="page"] {
+  box-shadow: inset 0 0 0 2px var(--celeste-soft);
+}
+
+.footer-atmosphere :focus-visible,
+#barra-movil :focus-visible {
+  outline-color: var(--celeste-soft);
+  outline-offset: -3px;
+}
