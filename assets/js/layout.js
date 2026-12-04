@@ -21,8 +21,13 @@ const motivos = [
   ['Otro', 'Other'],
 ];
 
+const enlaceWhatsapp = () => `${FICHA.whatsapp}?text=${encodeURIComponent(T(
+  `Buenos días, Dr. ${FICHA.apellido}. Me comunico a través de su sitio web para realizarle una consulta.`,
+  `Dear Dr. ${FICHA.apellido}, I am contacting you through your website to make an enquiry.`))}`;
+alCambiarIdioma.push(() => document.querySelectorAll('[data-whatsapp]').forEach(a => a.href = enlaceWhatsapp()));
+
 const whatsapp = classes =>
-  `<a href="${esc(FICHA.whatsapp)}" target="_blank" rel="noopener" class="${classes}"><i data-lucide="message-circle" class="h-5 w-5" aria-hidden="true"></i><span data-en="WhatsApp">WhatsApp</span></a>`;
+  `<a href="${esc(enlaceWhatsapp())}" data-whatsapp target="_blank" rel="noopener" class="${classes}"><i data-lucide="message-circle" class="h-5 w-5" aria-hidden="true"></i><span data-en="WhatsApp">WhatsApp</span></a>`;
 
 const sello = (id, tam) => `<svg viewBox="0 0 240 240" width="${tam}" height="${tam}" class="sello" aria-hidden="true">
   <defs><path id="sello-${esc(id)}" d="M 120,120 m -88,0 a 88,88 0 1,1 176,0 a 88,88 0 1,1 -176,0" /></defs>
