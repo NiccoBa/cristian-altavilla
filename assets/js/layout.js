@@ -149,7 +149,7 @@ const sello = (id, tam) => `<svg viewBox="0 0 240 240" width="${tam}" height="${
           <div class="grid grid-cols-2 gap-4">
             <div class="footer-card reveal rounded-2xl p-6">
               <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze" data-en="Location">Ubicación</p>
-              <p class="mt-1.5 flex items-center gap-2 text-[15px] font-medium text-white"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/ar.svg" alt="Argentina" width="15" height="11" class="bandera inline-block shrink-0 rounded-[2px] ring-1 ring-black/10" loading="lazy" /> Córdoba</p>
+              <p class="mt-1.5 flex items-center gap-2 text-[15px] font-medium text-white"><img src="assets/vendor/flags/ar.svg" alt="Argentina" width="15" height="11" class="bandera inline-block shrink-0 rounded-[2px] ring-1 ring-black/10" loading="lazy" /> Córdoba</p>
             </div>
             <button type="button" data-vcard class="footer-card reveal rounded-2xl p-6 text-left">
               <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze" data-en="Contact card">Ficha</p>

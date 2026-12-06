@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title data-title-en="Cristian Altavilla — Education and awards">Cristian Altavilla — Formación y distinciones</title>
   <meta name="description" content="Formación universitaria y de posgrado, distinciones e idiomas de Cristian Altavilla.">
   <meta name="theme-color" content="#0F2537">
@@ -22,12 +23,12 @@
   />
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/language.js"></script>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/vendor/tailwind-3.4.17.js"></script>
   <script src="assets/js/tailwind-config.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+  <script src="assets/vendor/lucide-0.460.0.min.js" defer></script>
+  <script src="assets/vendor/gsap-3.12.5.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger-3.12.5.min.js" defer></script>
+  <script src="assets/vendor/qrcode-1.4.4.min.js" defer></script>
   <script defer src="assets/js/markup.js"></script>
   <script defer src="assets/js/data/contact.js"></script>
   <script defer src="assets/js/layout.js"></script>
@@ -57,7 +58,7 @@
             <p class="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze" data-en="PhD">Doctorado</p>
             <h2 class="mt-2 font-serif text-xl leading-snug text-navy" data-en="PhD in Law and Social Sciences">Doctor en Derecho y Ciencias Sociales</h2>
             <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] text-ink-soft"><span>Universidad Nacional de Córdoba</span>
-              <span class="inline-flex items-center gap-1.5 text-ink-muted"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/ar.svg" alt="Argentina" width="15" height="11" class="bandera inline-block shrink-0 rounded-[2px] ring-1 ring-black/10" loading="lazy" /> <span data-en="Córdoba, Argentina">Córdoba, Argentina</span></span></p>
+              <span class="inline-flex items-center gap-1.5 text-ink-muted"><img src="assets/vendor/flags/ar.svg" alt="Argentina" width="15" height="11" class="bandera inline-block shrink-0 rounded-[2px] ring-1 ring-black/10" loading="lazy" /> <span data-en="Córdoba, Argentina">Córdoba, Argentina</span></span></p>
             <p class="mt-4 border-t border-line pt-4 text-[13px] text-ink-muted" data-en="Special mention, Dalmacio Vélez Sarsfield Outstanding Thesis Award, National Academy of Law and Social Sciences of Córdoba (2016).">Mención especial del Premio Tesis Sobresaliente Dalmacio Vélez Sarsfield, Academia Nacional de Derecho y Ciencias Sociales de Córdoba (2016).</p>
           </article>
 
@@ -69,7 +70,7 @@
             <p class="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze" data-en="Master&#x27;s degree">Posgrado</p>
             <h2 class="mt-2 font-serif text-xl leading-snug text-navy" data-en="Master in Constitutional Law">Máster en Derecho Constitucional</h2>
             <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] text-ink-soft"><span>Universidad de Castilla-La Mancha</span>
-              <span class="inline-flex items-center gap-1.5 text-ink-muted"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/es.svg" alt="España" width="15" height="11" class="bandera inline-block shrink-0 rounded-[2px] ring-1 ring-black/10" loading="lazy" /> <span data-en="Spain">España</span></span></p>
+              <span class="inline-flex items-center gap-1.5 text-ink-muted"><img src="assets/vendor/flags/es.svg" alt="España" width="15" height="11" class="bandera inline-block shrink-0 rounded-[2px] ring-1 ring-black/10" loading="lazy" /> <span data-en="Spain">España</span></span></p>
           </article>
 
           <article class="card card-hover card-accent reveal p-7 sm:p-8" id="form-2">
@@ -80,7 +81,7 @@
             <p class="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze" data-en="Doctoral stay">Estancia doctoral</p>
             <h2 class="mt-2 font-serif text-xl leading-snug text-navy" data-en="PhD Visiting in Political Science">PhD Visiting en Ciencia Política</h2>
             <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] text-ink-soft"><span>Università di Bologna</span>
-              <span class="inline-flex items-center gap-1.5 text-ink-muted"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/it.svg" alt="Italia" width="15" height="11" class="bandera inline-block shrink-0 rounded-[2px] ring-1 ring-black/10" loading="lazy" /> <span data-en="Bologna, Italy">Bolonia, Italia</span></span></p>
+              <span class="inline-flex items-center gap-1.5 text-ink-muted"><img src="assets/vendor/flags/it.svg" alt="Italia" width="15" height="11" class="bandera inline-block shrink-0 rounded-[2px] ring-1 ring-black/10" loading="lazy" /> <span data-en="Bologna, Italy">Bolonia, Italia</span></span></p>
           </article>
 
           <article class="card card-hover card-accent reveal p-7 sm:p-8" id="form-3">
@@ -91,7 +92,7 @@
             <p class="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze" data-en="Law degree">Grado</p>
             <h2 class="mt-2 font-serif text-xl leading-snug text-navy" data-en="Lawyer (Law degree)">Abogado</h2>
             <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] text-ink-soft"><span>Universidad Católica de Cuyo</span>
-              <span class="inline-flex items-center gap-1.5 text-ink-muted"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/ar.svg" alt="Argentina" width="15" height="11" class="bandera inline-block shrink-0 rounded-[2px] ring-1 ring-black/10" loading="lazy" /> <span data-en="San Luis, Argentina">San Luis, Argentina</span></span></p>
+              <span class="inline-flex items-center gap-1.5 text-ink-muted"><img src="assets/vendor/flags/ar.svg" alt="Argentina" width="15" height="11" class="bandera inline-block shrink-0 rounded-[2px] ring-1 ring-black/10" loading="lazy" /> <span data-en="San Luis, Argentina">San Luis, Argentina</span></span></p>
           </article>
         </div>
         <div class="card reveal mt-5 p-7 sm:p-8">
