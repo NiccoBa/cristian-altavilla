@@ -71,8 +71,8 @@ const sello = (id, tam) => `<svg viewBox="0 0 240 240" width="${tam}" height="${
         <div class="flex shrink-0 items-center gap-2">
           ${enlace(NAV.find(([url]) => url === 'consultoria.html'), 'compacto')}
           <div class="hidden xl:block">${switchIdioma()}</div>
-          <button type="button" id="menu-toggle" class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-navy xl:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
-            <i data-lucide="menu" class="h-[18px] w-[18px]" stroke-width="1.6" aria-hidden="true"></i>
+          <button type="button" id="menu-toggle" class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-navy bg-white text-navy shadow-[0_0_0_4px_rgba(111,168,214,0.22)] xl:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+            <i data-lucide="menu" class="h-[18px] w-[18px]" stroke-width="2" aria-hidden="true"></i>
           </button>
         </div>
       </nav>
