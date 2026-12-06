@@ -16,10 +16,10 @@
     window.ScrollTrigger?.refresh();
   };
 
+  const alias = { prensa: 'notas', publicaciones: 'articulos' };
   const leerHash = () => {
-    if (location.hash === '#prensa' || location.hash === '#notas') return 1;
-    if (location.hash === '#libros' || location.hash === '#publicaciones') return 0;
-    return -1;
+    const id = location.hash.slice(1);
+    return paneles.findIndex(panel => panel.id === (alias[id] ?? id));
   };
 
   seleccionar(Math.max(0, leerHash()));

@@ -52,13 +52,16 @@
 .idioma-switch[aria-checked="true"] span:last-child { color: var(--switch-activo); }
 
 .publicaciones-switch {
-  width: 12rem;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(19rem, 100%);
   min-height: 44px;
   align-items: stretch;
   font-size: 0.875rem;
 }
 
-.publicaciones-switch[data-activa="notas"]::before { transform: translateX(100%); }
+.publicaciones-switch::before { width: calc((100% - 6px) / 3); }
+.publicaciones-switch[data-activa="articulos"]::before { transform: translateX(100%); }
+.publicaciones-switch[data-activa="notas"]::before { transform: translateX(200%); }
 
 .publicaciones-switch [role="tab"] {
   position: relative;
@@ -68,6 +71,7 @@
 .publicaciones-switch [aria-selected="true"] { color: var(--switch-activo); }
 
 #libros,
+#articulos,
 #notas,
 #notas #prensa { scroll-margin-top: calc(var(--nav-height) + 5.5rem); }
 
