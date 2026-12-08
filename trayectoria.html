@@ -40,6 +40,7 @@
   <script defer src="assets/js/trajectory-cards.js"></script>
   <script defer src="assets/js/trajectory.js"></script>
   <script defer src="assets/js/data/map.js"></script>
+  <script defer src="assets/js/data/congresses.js"></script>
   <script defer src="assets/js/map.js"></script>
   <script defer src="assets/js/animations.js"></script>
 </head>
@@ -108,7 +109,11 @@
             <p class="text-[15px] leading-relaxed text-celeste-soft/75 lg:col-span-5" data-en="Education, teaching and research in ten places, and talks in seventeen countries. Tap a point on the map to see what he did there.">Formación, docencia e investigación en diez destinos y exposiciones en diecisiete países. Toque un punto del mapa para ver qué hizo en cada lugar.</p>
           </div>
 
-          <div class="relative mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <button type="button" id="mapa-modo" role="switch" aria-checked="false" aria-label="Estancias / Congresos" data-en-label="Stays / Conferences" class="idioma-switch idioma-switch-oscuro mapa-switch no-print relative mt-8">
+            <span data-en="Stays">Estancias</span><span data-en="Conferences">Congresos</span>
+          </button>
+
+          <div class="relative mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div class="lg:col-span-8">
               <svg id="mapa" viewBox="0 0 950 640" class="block h-auto w-full" role="group" aria-label="Mapa de los lugares donde se formó, enseñó e investigó" data-en-label="Map of places where he studied, taught and researched">
                 <defs>
@@ -122,7 +127,7 @@
                 <g id="mapa-marcadores"></g>
               </svg>
               <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[12.5px] text-celeste-soft/80">
-                <li class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#B48A4E] ring-2 ring-white/80"></span> <span data-en="Where he studied, taught or did research">Donde se formó, enseñó o investigó</span></li>
+                <li class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#B48A4E] ring-2 ring-white/80"></span> <span id="leyenda-marcador">Donde se formó, enseñó o investigó</span></li>
                 <li class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-celeste-soft"></span> <span data-en="Countries with research stays">Países con estancias</span></li>
                 <li class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-celeste"></span> <span data-en="Countries where he has presented">Países donde expuso</span></li>
               </ul>

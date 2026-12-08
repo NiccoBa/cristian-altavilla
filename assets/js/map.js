@@ -29,10 +29,19 @@
   });
   gPuntos.appendChild(frag);
 
-  const [x0, y0] = proyectar(LUGARES[0].lat, LUGARES[0].lon);
-  const arcos = {};
-  const marcas = {};
-  LUGARES.forEach((l, i) => {
+  const chips = document.getElementById('lugar-chips');
+  // Dos listas sobre el mismo mapa: estancias (LUGARES) y congresos (CONGRESOS). El primer lugar es el origen de los arcos.
+  let LUG = LUGARES;
+  let arcos = {};
+  let marcas = {};
+  const construir = () => {
+  gArcos.replaceChildren();
+  gMarcas.replaceChildren();
+  chips.replaceChildren();
+  arcos = {};
+  marcas = {};
+  const [x0, y0] = proyectar(LUG[0].lat, LUG[0].lon);
+  LUG.forEach((l, i) => {
     const [x, y] = proyectar(l.lat, l.lon);
     if (i > 0) {
       const d = Math.hypot(x - x0, y - y0);
@@ -62,8 +71,7 @@
     marcas[l.id] = g;
   });
 
-  const chips = document.getElementById('lugar-chips');
-  LUGARES.forEach((l, i) => {
+  LUG.forEach((l, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'lugar-chip inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[12.5px] font-medium';
@@ -71,6 +79,8 @@
     b.addEventListener('click', () => elegir(i, true));
     chips.appendChild(b);
   });
+  };
+  construir();
   const paisesChips = document.getElementById('paises-chips');
   PAISES_EXPUSO.forEach(([k, es, en_, a2]) => {
     const s = document.createElement('button');
@@ -89,11 +99,14 @@
   });
 
   const textosMapa = () => {
-    LUGARES.forEach((l, i) => {
+    LUG.forEach((l, i) => {
       marcas[l.id].querySelector('text').textContent = tx(l.ciudad);
       marcas[l.id].setAttribute('aria-label', `${tx(l.ciudad)}, ${tx(l.pais)}`);
       chips.children[i].innerHTML = `${bandera(l.bandera, 11)} ${esc(tx(l.ciudad))}`;
     });
+    document.getElementById('leyenda-marcador').textContent = LUG === CONGRESOS
+      ? T('Países donde participó en congresos', 'Countries where he spoke at conferences')
+      : T('Donde se formó, enseñó o investigó', 'Where he studied, taught or did research');
     document.getElementById('lugar-anterior').setAttribute('aria-label', T('Lugar anterior', 'Previous place'));
     document.getElementById('lugar-siguiente').setAttribute('aria-label', T('Lugar siguiente', 'Next place'));
   };
@@ -127,11 +140,11 @@
   };
 
   function elegir(i, porUsuario) {
-    i = (i + LUGARES.length) % LUGARES.length;
+    i = (i + LUG.length) % LUG.length;
     if (porUsuario) pausar();
     if (i === actual) return;
     actual = i;
-    const l = LUGARES[i];
+    const l = LUG[i];
     Object.values(marcas).forEach((m) => m.classList.remove('activo'));
     Object.values(arcos).forEach((a) => a.classList.remove('activo'));
     marcas[l.id].classList.add('activo');
@@ -181,6 +194,7 @@
   const entrar = () => {
     if (animado) return;
     animado = true;
+    if (!enVista) return void (animado = false);
     svg.classList.add('visible');
     const lista = Object.values(arcos);
     const mk = Object.values(marcas);
@@ -205,8 +219,21 @@
   alCambiarIdioma.push(() => {
     textosMapa();
     actualizarBoton();
-    if (actual >= 0) pintar(LUGARES[actual], false);
+    if (actual >= 0) pintar(LUG[actual], false);
   });
+  const modo = document.getElementById('mapa-modo');
+  modo?.addEventListener('click', () => {
+    const congresos = modo.getAttribute('aria-checked') !== 'true';
+    modo.setAttribute('aria-checked', String(congresos));
+    LUG = congresos ? CONGRESOS : LUGARES;
+    construir();
+    textosMapa();
+    actual = -1;
+    animado = false;
+    entrar();
+    elegir(0, false);
+  });
+
   actualizarBoton();
   elegir(0, false);
 })();

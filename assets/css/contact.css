@@ -51,6 +51,12 @@
 .idioma-switch[aria-checked="false"] span:first-child,
 .idioma-switch[aria-checked="true"] span:last-child { color: var(--switch-activo); }
 
+.mapa-switch {
+  width: min(16rem, 100%);
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+
 .publicaciones-switch {
   grid-template-columns: repeat(3, 1fr);
   width: min(19rem, 100%);
